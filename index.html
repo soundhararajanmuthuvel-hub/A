@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12663a">
+<title>Amudhasurabiy Accounts</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo-icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f2f8f3;color:#14291d;padding-bottom:24px}
+header{background:#12663a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:17px;margin:0}
+main{max-width:600px;margin:auto;padding:12px}
+button,input,select{font:inherit;padding:11px;border-radius:8px;border:1px solid #b9d4c1;background:#fff;color:inherit;min-width:0}
+button{font-weight:600}.go{background:#12663a;color:#fff;border:0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}nav .on{background:#12663a;color:#fff}
+.bal{background:#12663a;color:#fff;border-radius:14px;padding:16px}.bal b{display:block;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.grid div{background:#fff;border-radius:10px;padding:8px;font-size:13px;overflow-wrap:anywhere}.grid b{display:block;font-size:16px}
+form{display:grid;gap:8px}ul{list-style:none;padding:0}li{background:#fff;border-radius:10px;padding:10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}small{color:#557062;display:block}
+header{display:block;text-align:center;padding:10px 14px 30px;border-radius:0 0 26px 26px}
+header img{display:block;width:min(240px,70%);margin:4px auto}header button{float:right;padding:4px 10px;font-size:13px;background:transparent;color:#fff}header img{clear:both}
+h1{font-size:14px;font-weight:500;letter-spacing:.04em}main{margin-top:-18px}
+.bal{background:#0c4a2a url(logo.png) no-repeat right -12px center/55%;box-shadow:0 6px 16px #0c4a2a40;position:relative}
+.bal b{text-shadow:0 0 8px #0c4a2a,0 0 8px #0c4a2a}
+.grid div{border-top:3px solid #3f9b63}nav button{border-radius:20px;font-size:14px}
+li{border-left:4px solid #3f9b63}input:focus,select:focus,button:focus-visible{outline:3px solid #8fce9f}
+footer{background:#12663a;border-radius:14px;margin-top:16px;padding:14px;text-align:center}footer img{width:55%}
+body{font-size:19px;color:#000}button,input,select{min-height:54px;border:2px solid #557062;font-size:19px}
+.go{font-size:22px;min-height:62px;border:0}header button{min-height:44px;border:2px solid #fff;font-size:17px}header img{width:min(200px,60%)}h1{font-size:18px}
+nav{gap:8px}nav button{border-radius:14px;font-size:17px;min-height:76px;line-height:1.3}nav i{display:block;font-style:normal;font-size:28px}
+.grid{grid-template-columns:1fr 1fr}.grid div{font-size:17px;padding:10px}.grid b{font-size:21px}.bal{font-size:19px}.bal b{font-size:38px}
+small{font-size:16px;color:#24382c}label{display:grid;gap:4px;font-weight:600}h2{font-size:22px;margin:8px 0;color:#12663a}
+li{flex-wrap:wrap}li>span{display:flex;gap:10px;margin-left:auto}button[data-id]{color:#a11616;border-color:#a11616}
+#toast{position:fixed;left:16px;right:16px;bottom:24px;background:#000;color:#fff;text-align:center;padding:14px;border-radius:12px}
+</style></head><body>
+<header><button id="lang"></button><img src="logo.png" alt="Amudhasurabiy Organics"><h1>Accounts</h1></header>
+<main><p id="warn" style="background:#fff3cd;padding:10px;border-radius:8px" hidden></p><select id="mon" style="width:100%;margin-bottom:8px"></select><div id="dash"></div><nav id="tabs"></nav><form id="form"></form><input id="q" style="width:100%;margin-top:12px"><ul id="list"></ul>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button id="bk"></button><button id="rs"></button></div>
+<button id="csv" style="width:100%;margin-top:8px"></button><input type="file" id="file" accept=".json,application/json" hidden><div id="toast" role="status" hidden></div><footer><img src="logo.png" alt=""></footer></main>
+<script>
+const L={
+en:{saved:'✓ Saved',add:'New entry',mode:'Type of payment / entry',all:'All months',profit:'Profit (approx.)',find:'Search name or details',csv:'Export to Excel (CSV)',edit:'Edit',update:'Update',warn:'No backup in the last 7 days. Tap Backup.',sales:'Sales',purchase:'Purchases',expense:'Expenses',cash:'Cash',bank:'Bank',stock:'Stock',income:'Income',balance:'Balance (Cash + Bank)',date:'Date',amount:'Amount ₹',note:'Details / party name',item:'Item name',qty:'Quantity',pcash:'Paid by cash',pbank:'Paid by bank',credit:'Credit (not yet paid)',in:'Money in',out:'Money out',other:'Other income',sin:'Stock in',sout:'Stock out',save:'Save',del:'Delete',ask:'Delete this entry?',empty:'No entries yet. Add one above.',backup:'Backup',restore:'Restore',rask:'This replaces all current data. Continue?',bad:'This is not a valid backup file.',done:'Restored',fail:'Could not save. Please try again.'},
+ta:{saved:'✓ சேமிக்கப்பட்டது',add:'புதிய பதிவு',mode:'பணம் / பதிவு முறை',all:'எல்லா மாதங்கள்',profit:'லாபம் (தோராயம்)',find:'பெயர் / விவரம் தேடு',csv:'Excel கோப்பு (CSV)',edit:'திருத்து',update:'புதுப்பி',warn:'7 நாட்களாகக் காப்பு எடுக்கவில்லை. காப்பு எடுக்கவும்.',sales:'விற்பனை',purchase:'கொள்முதல்',expense:'செலவுகள்',cash:'ரொக்கம்',bank:'வங்கி',stock:'சரக்கு',income:'வருமானம்',balance:'இருப்பு (ரொக்கம் + வங்கி)',date:'தேதி',amount:'தொகை ₹',note:'விவரம் / நபர் பெயர்',item:'பொருள் பெயர்',qty:'அளவு',pcash:'ரொக்கமாக',pbank:'வங்கி மூலம்',credit:'கடன் (பணம் பாக்கி)',in:'பண வரவு',out:'பணம் வெளியே',other:'இதர வருமானம்',sin:'சரக்கு வரவு',sout:'சரக்கு வெளியே',save:'சேமி',del:'நீக்கு',ask:'இந்தப் பதிவை நீக்கவா?',empty:'பதிவுகள் இல்லை. மேலே சேர்க்கவும்.',backup:'காப்பு எடு',restore:'மீட்டெடு',rask:'தற்போதைய எல்லாத் தரவும் மாற்றப்படும். தொடரவா?',bad:'இது சரியான காப்புக் கோப்பு அல்ல.',done:'மீட்டெடுக்கப்பட்டது',fail:'சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.'}};
+const TYPES=['sales','purchase','expense','cash','bank','stock'];
+let lang='ta',tab='sales',rows=[],db,month='',editId=0;
+const inMonth=x=>!month||x.date.startsWith(month);
+try{lang=localStorage.lang||'ta'}catch(e){}
+const $=id=>document.getElementById(id),t=k=>L[lang][k];
+const rs=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const opts=a=>a.map(([v,k])=>`<option value="${v}">${t(k)}</option>`).join('');
+
+function tx(fn){return new Promise((ok,no)=>{const x=db.transaction('e','readwrite');fn(x.objectStore('e'));x.oncomplete=ok;x.onabort=()=>no(x.error)})}
+function load(){const q=db.transaction('e').objectStore('e').getAll();q.onsuccess=()=>{rows=q.result;draw()}}
+
+function totals(list){
+ const s={sales:0,purchase:0,expense:0,cash:0,bank:0,other:0};
+ for(const r of list){const a=+r.amount||0;
+  if(['sales','purchase','expense'].includes(r.type)){s[r.type]+=a;if(r.mode!=='credit')s[r.mode]+=r.type==='sales'?a:-a}
+  else if(r.type!=='stock'){s[r.type]+=r.mode==='out'?-a:a;if(r.mode==='other')s.other+=a}}
+ return s}
+
+function draw(){
+ const all=totals(rows),s=totals(rows.filter(inMonth)),card=(k,v)=>`<div>${t(k)}<b>${rs(v)}</b></div>`;
+ document.documentElement.lang=lang;$('lang').textContent=lang==='ta'?'English':'தமிழ்';
+ $('bk').textContent=t('backup');$('rs').textContent=t('restore');
+ $('dash').innerHTML=`<div class="bal">${t('balance')}<b>${rs(all.cash+all.bank)}</b></div><div class="grid">${card('sales',s.sales)+card('expense',s.expense)+card('income',s.sales+s.other)+card('purchase',s.purchase)+card('cash',all.cash)+card('bank',all.bank)+card('profit',s.sales+s.other-s.purchase-s.expense)}</div>`;
+ $('mon').innerHTML=`<option value="">${t('all')}</option>`+[...new Set(rows.map(x=>x.date.slice(0,7)))].sort().reverse().map(m=>`<option>${m}</option>`).join('');$('mon').value=month;
+ $('q').placeholder=t('find');$('csv').textContent=t('csv');
+ let last=0;try{last=+localStorage.bk||0}catch(e){}
+ $('warn').textContent=t('warn');$('warn').hidden=!rows.length||Date.now()-last<6048e5;
+ $('tabs').innerHTML=TYPES.map(k=>`<button data-k="${k}" class="${k===tab?'on':''}"><i>${{sales:'💰',purchase:'🛒',expense:'💸',cash:'💵',bank:'🏦',stock:'📦'}[k]}</i>${t(k)}</button>`).join('');
+ form();list()}
+
+function form(){
+ const st=tab==='stock',money=tab==='cash'||tab==='bank';
+ $('form').innerHTML=`<h2>${t(editId?'edit':'add')}: ${t(tab)}</h2><input name="date" type="date" value="${today()}" aria-label="${t('date')}" required>`+
+ (st?`<input name="item" placeholder="${t('item')}" required><input name="amount" type="number" inputmode="decimal" step="any" min="0.001" placeholder="${t('qty')}" required>`
+ :`<input name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="${t('amount')}" required>`)+
+ `<select name="mode">${opts(st?[['in','sin'],['out','sout']]:money?[['in','in'],['out','out'],['other','other']]:[['cash','pcash'],['bank','pbank'],['credit','credit']])}</select>
+ <input name="note" placeholder="${t('note')}"><button class="go">${t(editId?'update':'save')}</button>`;
+ for(const el of [...$('form').querySelectorAll('input,select')]){const l=document.createElement('label');l.textContent=el.name==='date'?t('date'):el.name==='mode'?t('mode'):el.name==='item'?t('item'):el.name==='note'?t('note'):t(st?'qty':'amount');el.removeAttribute('placeholder');el.replaceWith(l);l.append(el)}
+ const old=rows.find(x=>x.id===editId);if(old)for(const k of ['date','item','amount','mode','note']){const el=$('form').elements[k];if(el)el.value=old[k]??''}}
+
+function list(){
+ const find=$('q').value.trim().toLowerCase();
+ const mine=rows.filter(r=>r.type===tab&&inMonth(r)&&`${r.note} ${r.item||''}`.toLowerCase().includes(find)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ let sum='';
+ if(tab==='stock'){const q={};for(const r of rows.filter(x=>x.type==='stock'))q[r.item]=(q[r.item]||0)+(r.mode==='out'?-r.amount:+r.amount);
+  sum=Object.entries(q).map(([k,v])=>`<li><b>${esc(k)}</b><b>${+v.toFixed(3)}</b></li>`).join('')+(mine.length?'<hr>':'')}
+ const key={in:tab==='stock'?'sin':'in',out:tab==='stock'?'sout':'out',other:'other',cash:'pcash',bank:'pbank',credit:'credit'};
+ $('list').innerHTML=sum+(mine.map(r=>`<li><div><b>${tab==='stock'?esc(r.item)+': '+esc(r.amount):rs(r.amount)}</b><small>${esc(r.date)}, ${t(key[r.mode])}<br>${esc(r.note)}</small></div><span><button data-e="${r.id}">${t('edit')}</button> <button data-id="${r.id}">${t('del')}</button></span></li>`).join('')||`<li>${t('empty')}</li>`)}
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;editId=0;draw()}};
+$('lang').onclick=()=>{lang=lang==='ta'?'en':'ta';try{localStorage.lang=lang}catch(e){}draw()};
+$('form').onsubmit=e=>{e.preventDefault();const r=Object.fromEntries(new FormData(e.target));r.type=tab;r.amount=+r.amount;if(r.item)r.item=r.item.trim();
+ if(editId)r.id=editId;
+ tx(s=>s.put(r)).then(()=>{editId=0;load();const m=$('toast');m.textContent=t('saved');m.hidden=false;setTimeout(()=>m.hidden=true,2500)},()=>alert(t('fail')))};
+$('list').onclick=e=>{if(e.target.dataset.e){editId=+e.target.dataset.e;form();scrollTo(0,$('form').offsetTop-10);return}
+ const id=+e.target.dataset.id;if(id&&confirm(t('ask')))tx(s=>s.delete(id)).then(()=>{if(id===editId)editId=0;load()})};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'AO',rows})],{type:'application/json'}));a.download=`AO-backup-${today()}.json`;a.click();try{localStorage.bk=Date.now()}catch(e){}draw()};
+$('mon').onchange=e=>{month=e.target.value;draw()};
+$('q').oninput=list;
+$('csv').onclick=()=>{const c=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const out=[['Date','Type','Mode','Item','Amount/Qty','Details'],...rows.filter(inMonth).map(x=>[x.date,x.type,x.mode,x.item,x.amount,x.note])].map(x=>x.map(c).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv'}));a.download=`AO-${month||'all'}.csv`;a.click()};
+$('rs').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());
+  const ok=r=>TYPES.includes(r.type)&&typeof r.date==='string'&&Number.isFinite(r.amount)&&Number.isInteger(r.id)&&(r.type==='stock'?['in','out']:r.type==='cash'||r.type==='bank'?['in','out','other']:['cash','bank','credit']).includes(r.mode);
+  if(d.app!=='AO'||!d.rows.every(ok))throw 0;
+  if(!confirm(t('rask')))return;
+  editId=0;month='';await tx(s=>{s.clear();d.rows.forEach(r=>s.put(r))});load();alert(t('done'))
+ }catch(x){alert(t('bad'))}};
+
+const open=indexedDB.open('ao-accounts',1);
+open.onupgradeneeded=()=>open.result.createObjectStore('e',{keyPath:'id',autoIncrement:true});
+open.onsuccess=()=>{db=open.result;load()};
+navigator.storage?.persist?.();
+navigator.serviceWorker?.register('sw.js');
+</script></body></html>
